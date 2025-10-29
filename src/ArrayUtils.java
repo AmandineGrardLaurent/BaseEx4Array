@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class ArrayUtils {
@@ -16,8 +17,6 @@ public class ArrayUtils {
 
 		System.out.println("Note minimale : " + minGrade);
 		return minGrade;
-		
-
 	}
 	
 	/**
@@ -40,13 +39,13 @@ public class ArrayUtils {
      * @param arrayNumbers the array containing grades
      * @return the average grade (as a double)
      */
-	public static double getAverageGrade(int [] arrayNumbers) {
+	public static double getAverageGrade(ArrayList<Integer> arrayNumbers) {
 		// Use a stream (IntStream) to process the array
-		double averageGrade = Arrays.stream(arrayNumbers)
+		double averageGrade = arrayNumbers.stream()
+				.mapToInt(Integer::intValue)
                 .average()
                 .orElse(0.0);
 		
-		System.out.println("Moyenne : " + averageGrade);
 		return averageGrade;
 	}
 	
@@ -56,6 +55,6 @@ public class ArrayUtils {
 		
 		getMaxGrade(arrayGrades);
 		getMinGrade(arrayGrades);
-		getAverageGrade(arrayGrades);
+
 	}
 }

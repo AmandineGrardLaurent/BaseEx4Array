@@ -1,67 +1,82 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Professor {
 
+	// !!!! Des méthodes de vérification de la saisie de l'utilisateur sont à implémenter à l'avenir !!!!!!
 	
+	// Méthode pour récupérer l'identité de l'élève (prénom ou nom)
 	public static String getStudentIdentity(Scanner scan, String prompt) {
 		System.out.println(prompt);
 		return scan.next();
 	}
 	
-	public static String getStudentGrades(Scanner scan) {
+	// Méthode pour récupérer les notes d'un élève
+	public static ArrayList<Integer> getStudentGrades(Scanner scan) {
 		scan.nextLine();
 		System.out.println("Saisissez les notes de l'élèves : ");
-		return scan.nextLine().trim();
+		return arrayStringToListInt(scan.nextLine().trim().split(" "));
 	}
 	
-	
-	public static int [] arrayStringToInt(String [] arrayString) {
-		int [] arrayInt = new int[arrayString.length];
-		
-		for (int i = 0; i < arrayString.length; i++) {
-			arrayInt[i] = Integer.parseInt(arrayString[i]);
+	// Méthode qui convertit un tableau de chaînes de caractères en liste d'entiers
+	public static ArrayList<Integer> arrayStringToListInt(String [] arrayListString) {
+		ArrayList<Integer> arrayListInt = new ArrayList<>();
+
+		for (String grade : arrayListString) {
+		    arrayListInt.add(Integer.parseInt(grade));
 		}
-			
-		return arrayInt;
+		return arrayListInt;	
 	}
-	
+
 	
 	public static void main(String[] args) {
 		Scanner scan = new Scanner(System.in);
 		
+		// Dictionnaire pour stocker tous les élèves en utilisant le HashMap :
+        // clé = nom + prénom de l'élève, valeur = liste de ses notes
+		Map<String, ArrayList<Integer>> allStudents = new HashMap<>();
+		
 		System.out.println("Avez-vous un élève à enregistrer ? ");
 		String otherStudent = scan.nextLine().trim();
-		ArrayList<ArrayList<String>> allStudents = new ArrayList<>();
 		
+		// Boucle pour enregistrer plusieurs élèves
 		while (otherStudent.equals("oui")) {
-			// je récupère l'identité de l'élève
+			
+			// On récupère l'identité de l'élève
 			String firstname = getStudentIdentity(scan, "Prénom de l'élève : ");
 			String lastname = getStudentIdentity(scan, "Nom de l'élève : ");
+			String studentName = firstname + " " + lastname;
+
 			
-			
-			// je récupère les notes de l'élève
-			String [] arrayGradesString = getStudentGrades(scan).split(" ");
-			
-			// j'affiche la moyenne de l'élève et son identité
-			int [] arrayGradesInt = arrayStringToInt(arrayGradesString);
-			double average = ArrayUtils.getAverageGrade(arrayGradesInt);
-			System.out.println("La moyenne de " + firstname + " " + lastname + " est : " + average);
-			
-			// j'enregistre les infos de l'élève (nom prenom, notes)
-			ArrayList<String> student = new ArrayList<>();
-			student.add(firstname + " " + lastname);
-			for (String grade : arrayGradesString) {
-				student.add(grade);
+			// On vérifie s'il a déjà été enregistré
+			// S'il n'est pas enregistré ->
+			if (!allStudents.containsKey(studentName)) {
+				// On récupère ses notes
+				ArrayList<Integer> arrayGradesInt = getStudentGrades(scan);
+				
+				// On affiche les notes et la moyenne de l'élève
+				System.out.println("Les notes de " + studentName + " sont : " + arrayGradesInt);
+				System.out.println("La moyenne de " + firstname + " " + lastname + " est : " + ArrayUtils.getAverageGrade(arrayGradesInt));
+				
+				// On enregistre l'élève via le HashMap
+				allStudents.put(studentName, arrayGradesInt);
 			}
 			
-			// j'ajoute l'élève dans la classe
-			allStudents.add(student);
-	
-			//System.out.println(allStudents);
+			// S'il est enregistré ->
+			else {
+				// On affiche directement ses notes et sa moyenne
+				ArrayList<Integer> currentStudentGrades = allStudents.get(studentName);
+				System.out.println("Elève déjà enregistré");
+				System.out.println("Les notes de " + studentName + " sont : " + currentStudentGrades);
+				System.out.println("La moyenne de " + studentName + " est : " + ArrayUtils.getAverageGrade(currentStudentGrades));
+			}
+			
+			// On demande au professeur s'il veut ajouter un autre élève
 			System.out.println("Avez-vous un élève à enregistrer ? ");
-			otherStudent = scan.next();
+			otherStudent = scan.next().trim();
 		}
 		scan.close();
 	}
