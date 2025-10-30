@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -30,8 +31,30 @@ public class Professor {
 		}
 		return arrayListInt;	
 	}
-
 	
+	
+	// Méthode pour trier les élèves par ordre croissant ou décroissant
+	public static void sortStudentsByName(Map<String, ArrayList<Integer>> allStudents, String prompt){
+		
+		 // Convertir les clés en liste
+	    ArrayList<String> studentNames = new ArrayList<>(allStudents.keySet());
+	    
+	    if (prompt.equals("croissant")) {
+	    	Collections.sort(studentNames);
+	    }
+	    else {
+	    	Collections.sort(studentNames);
+	    	Collections.reverse(studentNames);
+	    }
+	    
+	    System.out.println("Voici la liste de vos élèves par ordre " + prompt + " : ");
+		
+	    for (String student : studentNames) {
+	    	System.out.println(student);
+	    }  
+	}
+	
+
 	public static void main(String[] args) {
 		Scanner scan = new Scanner(System.in);
 		
@@ -78,6 +101,11 @@ public class Professor {
 			System.out.println("Avez-vous un élève à enregistrer ? ");
 			otherStudent = scan.next().trim();
 		}
+
+		// On trie et affiche le résultat
+		sortStudentsByName(allStudents, "croissant");
+		sortStudentsByName(allStudents, "décroissant");
+		
 		scan.close();
 	}
 	
