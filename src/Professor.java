@@ -63,10 +63,10 @@ public class Professor {
 		Map<String, ArrayList<Integer>> allStudents = new HashMap<>();
 		
 		System.out.println("Avez-vous un élève à enregistrer ? ");
-		String otherStudent = scan.nextLine().trim();
+		String registerOtherStudent = scan.nextLine().trim();
 		
 		// Boucle pour enregistrer plusieurs élèves
-		while (otherStudent.equals("oui")) {
+		while (registerOtherStudent.equals("oui")) {
 			
 			// On récupère l'identité de l'élève
 			String firstname = getStudentIdentity(scan, "Prénom de l'élève : ");
@@ -99,7 +99,7 @@ public class Professor {
 			
 			// On demande au professeur s'il veut ajouter un autre élève
 			System.out.println("Avez-vous un élève à enregistrer ? ");
-			otherStudent = scan.next().trim();
+			registerOtherStudent = scan.next().trim();
 		}
 
 		// On trie et affiche le résultat
